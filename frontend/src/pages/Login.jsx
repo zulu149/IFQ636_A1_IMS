@@ -6,6 +6,8 @@ import Alert from '../components/Alert';
 import FormField from '../components/FormField';
 import { hasErrors, validateLogin } from '../utils/validation';
 
+import { Button } from "flowbite-react";
+
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -57,13 +59,13 @@ const Login = () => {
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
           error={errors.password}
         />
-        <button
+        <Button
           type="submit"
           disabled={submitting}
-          className="w-full bg-blue-600 text-white p-2 rounded disabled:opacity-50"
+          className="w-full"
         >
           {submitting ? 'Logging in...' : 'Login'}
-        </button>
+        </Button>
         <p className="text-center text-sm mt-4">
           No account? <Link to="/register" className="text-blue-600 hover:underline">Register</Link>
         </p>
