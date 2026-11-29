@@ -234,3 +234,80 @@ const generateCustomers = () => {
 
     return customers;
 };
+
+// STEP 5: PERSIST CUSTOMERS IN MONGODB
+
+const persistCustomers = async (customers) => {
+
+    const password = process.env.SEED_CUSTOMER_PASSWORD;
+
+    // Validate environment configuration
+    if (!password) {
+        throw new Error('SEED_CUSTOMER_PASSWORD is not configured');
+    }
+
+    const persistedCustomers = [];
+
+    for (const customer of customers) {
+
+        // Check whether the customer already exists
+        let user = await User.findOne({
+            email: customer.email
+        });
+
+        // Create customer if they do not exist
+        if (!user) {
+            user = await User.create({
+                name: customer.name,
+                email: customer.email,
+                password: password,
+                role: 'customer'
+            });
+
+            console.log(`Created: ${customer.name}`);
+
+        } else {
+
+            // Prevent reuse of a non-customer account
+            if (user.role !== 'customer') {
+                throw new Error(`Unexpected role for ${customer.email}`);
+            }
+
+            console.log(`Already exists: ${customer.name}`);
+        }
+
+        // Associate MongoDB ID with behavioural profile
+        persistedCustomers.push({
+            ...customer,
+            userId: user._id
+        });
+    }
+
+    return persistedCustomers;
+};
+
+// STEP 6: EXECUTE CUSTOMER SEEDING
+
+const seedCustomers = async () => {
+
+    try {
+        await connectDB();
+
+        const customers = generateCustomers();
+
+        const persistedCustomers = await persistCustomers(customers);
+
+        console.log(
+            `Successfully seeded ${persistedCustomers.length} customers`
+        );
+
+    } catch (error) {
+        console.error('Customer seeding failed:', error.message);
+        process.exitCode = 1;
+
+    } finally {
+        await mongoose.disconnect();
+    }
+};
+
+seedCustomers();
