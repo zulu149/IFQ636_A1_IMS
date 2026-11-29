@@ -310,4 +310,10 @@ const seedCustomers = async () => {
     }
 };
 
-seedCustomers();
+// Only execute when this script is run directly
+if (require.main === module) {
+    seedCustomers();
+}
+
+// Allow other scripts to reuse customer generation
+module.exports = { generateCustomers };
