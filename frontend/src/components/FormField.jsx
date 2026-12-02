@@ -1,7 +1,7 @@
 const FormField = ({ label, id, error, as: Control = 'input', children, ...inputProps }) => (
   <div className="mb-4">
     {label && (
-      <label htmlFor={id} className="block text-sm font-medium mb-1">
+      <label htmlFor={id} className="block text-sm font-medium mb-1 text-foreground">
         {label}
       </label>
     )}
@@ -9,11 +9,11 @@ const FormField = ({ label, id, error, as: Control = 'input', children, ...input
       id={id}
       {...inputProps}
       aria-invalid={Boolean(error)}
-      className={`w-full p-2 border rounded bg-white ${error ? 'border-red-500' : ''}`}
+      className={`w-full p-2 border rounded-lg bg-elevated text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent [color-scheme:dark] ${error ? 'border-red-500' : 'border-muted'}`}
     >
       {children}
     </Control>
-    {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
+    {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
   </div>
 );
 

@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axiosInstance from '../axiosConfig';
+import FormField from '../components/FormField';
+import Spinner from '../components/Spinner';
+import { Button } from 'flowbite-react';
 
 const Profile = () => {
   const { user } = useAuth();
@@ -48,44 +51,48 @@ const Profile = () => {
   };
 
   if (loading) {
-    return <div className="text-center mt-20">Loading...</div>;
+      return <Spinner label="Loading profile..." />;
   }
 
   return (
-    <div className="max-w-md mx-auto mt-20">
-      <form onSubmit={handleSubmit} className="bg-white p-6 shadow-md rounded">
-        <h1 className="text-2xl font-bold mb-4 text-center">Your Profile</h1>
-        <input
+    <div className="max-w-md mx-auto pt-20 px-4 pb-8">
+      <form onSubmit={handleSubmit} className="bg-surface text-foreground p-6 border border-border rounded-lg">
+        <h1 className="text-2xl font-semibold mb-6 text-center">Your Profile</h1>
+        <FormField
+          label="Name"
+          id="profile-name"
           type="text"
           placeholder="Name"
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full mb-4 p-2 border rounded"
         />
-        <input
-          type="email"
+        <FormField
+          label="Email"
+          id="profile-email"
+          type="text"
           placeholder="Email"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full mb-4 p-2 border rounded"
         />
-        <input
+        <FormField
+          label="University"
+          id="profile-university"
           type="text"
           placeholder="University"
           value={formData.university}
           onChange={(e) => setFormData({ ...formData, university: e.target.value })}
-          className="w-full mb-4 p-2 border rounded"
         />
-        <input
+        <FormField
+          label="Address"
+          id="profile-address"
           type="text"
           placeholder="Address"
           value={formData.address}
           onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-          className="w-full mb-4 p-2 border rounded"
         />
-        <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded">
+        <Button type="submit" className="w-full">
           {loading ? 'Updating...' : 'Update Profile'}
-        </button>
+        </Button>
       </form>
     </div>
   );

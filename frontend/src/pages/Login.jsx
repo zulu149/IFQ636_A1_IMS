@@ -6,6 +6,8 @@ import Alert from '../components/Alert';
 import FormField from '../components/FormField';
 import { hasErrors, validateLogin } from '../utils/validation';
 
+import { Button } from "flowbite-react";
+
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -36,9 +38,9 @@ const Login = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-20">
-      <form onSubmit={handleSubmit} noValidate className="bg-white p-6 shadow-md rounded">
-        <h1 className="text-2xl font-bold mb-4 text-center">Login</h1>
+    <div className="max-w-md mx-auto pt-20 px-4 pb-8">
+      <form onSubmit={handleSubmit} noValidate className="bg-surface text-foreground p-6 border border-border rounded-lg">
+        <h1 className="text-2xl font-semibold mb-6 text-center">Login</h1>
         {location.state?.registered && !serverError && (
           <Alert type="success">Registration successful. Please log in.</Alert>
         )}
@@ -57,15 +59,15 @@ const Login = () => {
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
           error={errors.password}
         />
-        <button
+        <Button
           type="submit"
           disabled={submitting}
-          className="w-full bg-blue-600 text-white p-2 rounded disabled:opacity-50"
+          className="w-full"
         >
           {submitting ? 'Logging in...' : 'Login'}
-        </button>
-        <p className="text-center text-sm mt-4">
-          No account? <Link to="/register" className="text-blue-600 hover:underline">Register</Link>
+        </Button>
+        <p className="text-center text-sm mt-4 text-muted">
+          No account? <Link to="/register" className="text-accent hover:underline">Register</Link>
         </p>
       </form>
     </div>

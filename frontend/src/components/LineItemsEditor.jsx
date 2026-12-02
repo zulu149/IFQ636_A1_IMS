@@ -5,7 +5,7 @@ export const emptyLineItem = () => ({ description: '', quantity: '1', unitPrice:
 
 const lineAmount = (item) => (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0);
 
-const FieldError = ({ message }) => (message ? <p className="text-red-600 text-xs mt-1">{message}</p> : null);
+const FieldError = ({ message }) => (message ? <p className="text-red-400 text-xs mt-1">{message}</p> : null);
 
 const LineItemsEditor = ({ items, errors, onChange }) => {
   const updateItem = (index, field, value) =>
@@ -14,12 +14,16 @@ const LineItemsEditor = ({ items, errors, onChange }) => {
   const addItem = () => onChange([...items, emptyLineItem()]);
 
   const errorFor = (index, field) => errors[`items.${index}.${field}`];
-  const inputClass = (index, field) => `w-full p-2 border rounded ${errorFor(index, field) ? 'border-red-500' : ''}`;
+
+  const inputClass = (index, field) =>
+    `w-full p-2 border rounded-lg bg-elevated text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent ${
+        errorFor(index, field) ? 'border-red-500' : 'border-muted'
+    }`;
 
   return (
     <fieldset className="mb-4">
-      <legend className="text-sm font-medium mb-2">Line items</legend>
-      <div className="hidden md:grid grid-cols-12 gap-2 text-xs text-gray-500 mb-1">
+      <legend className="text-sm font-semibold mb-2 text-foreground">Line items</legend>
+      <div className="hidden md:grid grid-cols-12 gap-2 text-xs text-muted mb-1">
         <span className="col-span-6">Description</span>
         <span className="col-span-2">Quantity</span>
         <span className="col-span-2">Unit price</span>
@@ -71,7 +75,7 @@ const LineItemsEditor = ({ items, errors, onChange }) => {
               onClick={() => removeItem(index)}
               disabled={items.length === 1}
               aria-label={`Remove line ${index + 1}`}
-              className="text-red-600 font-bold px-1 disabled:opacity-30"
+              className="text-red-400 hover:text-red-300 font-bold px-1 disabled:opacity-30"
             >
               ×
             </button>
@@ -79,12 +83,12 @@ const LineItemsEditor = ({ items, errors, onChange }) => {
         </div>
       ))}
 
-      {errors.items && <p className="text-red-600 text-sm mb-2">{errors.items}</p>}
+      {errors.items && <p className="text-red-400 text-sm mb-2">{errors.items}</p>}
       <button
         type="button"
         onClick={addItem}
         disabled={items.length >= MAX_LINE_ITEMS}
-        className="text-blue-600 hover:underline text-sm disabled:opacity-50"
+        className="text-accent hover:underline text-sm disabled:opacity-50"
       >
         + Add line item
       </button>

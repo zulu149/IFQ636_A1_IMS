@@ -12,6 +12,7 @@ import PaymentReview from '../components/PaymentReview';
 import Spinner from '../components/Spinner';
 import StatusBadge from '../components/StatusBadge';
 import { formatCurrency, formatDate } from '../utils/format';
+import { Button } from 'flowbite-react';
 
 const ACTIONS = {
   issue: {
@@ -105,9 +106,9 @@ const InvoiceDetail = () => {
       return isAdmin ? (
         <PaymentReview invoice={invoice} onReviewed={handlePaymentUpdate} />
       ) : (
-        <section className="bg-white rounded shadow p-6 border-l-4 border-yellow-400">
+        <section className="bg-surface rounded-lg p-6 border border-border border-l-4 border-l-yellow-400">
           <h2 className="text-lg font-bold mb-1">Payment submitted</h2>
-          <p className="text-sm text-gray-600 mb-4">Your payment is awaiting confirmation.</p>
+          <p className="text-sm text-muted mb-4">Your payment is awaiting confirmation.</p>
           <PaymentDetails payment={payment} />
         </section>
       );
@@ -115,7 +116,7 @@ const InvoiceDetail = () => {
 
     if (status === 'paid' && payment) {
       return (
-        <section className="bg-white rounded shadow p-6 border-l-4 border-green-500">
+        <section className="bg-surface rounded-lg p-6 border border-border border-l-4 border-l-green-500">
           <h2 className="text-lg font-bold mb-4">Payment received</h2>
           <PaymentDetails payment={payment} />
         </section>
@@ -150,11 +151,11 @@ const InvoiceDetail = () => {
 
   if (notFound) {
     return (
-      <div className="max-w-4xl mx-auto p-6">
+      <div className="max-w-4xl mx-auto p-6 text-foreground">
         <EmptyState
           title="Invoice not found"
           message="It may have been deleted, or you don't have access to it."
-          action={<Link to="/invoices" className="text-blue-600 hover:underline">Back to invoices</Link>}
+          action={<Link to="/invoices" className="text-accent hover:underline">Back to invoices</Link>}
         />
       </div>
     );
@@ -162,7 +163,7 @@ const InvoiceDetail = () => {
 
   if (loadError) {
     return (
-      <div className="max-w-4xl mx-auto p-6">
+      <div className="max-w-4xl mx-auto p-6 text-foreground">
         <Alert>
           {loadError}{' '}
           <button type="button" onClick={() => setReloadKey((key) => key + 1)} className="underline font-semibold">
@@ -176,45 +177,50 @@ const InvoiceDetail = () => {
   const action = ACTIONS[pendingAction];
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <Link to="/invoices" className="text-blue-600 hover:underline text-sm">← Back to invoices</Link>
+    <div className="max-w-4xl mx-auto p-6 text-foreground">
+      <Link to="/invoices" className="text-accent hover:underline text-sm">← Back to invoices</Link>
 
       <div className="flex flex-wrap items-center justify-between gap-4 mt-2 mb-4">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold">{invoice.invoiceNumber}</h1>
+          <h1 className="text-2xl font-semibold">{invoice.invoiceNumber}</h1>
           <StatusBadge status={invoice.status} overdue={invoice.isOverdue} />
         </div>
         {isAdmin && (
           <div className="flex flex-wrap gap-2">
             {invoice.status === 'draft' && (
               <>
-                <Link to={`/invoices/${id}/edit`} className="px-4 py-2 rounded border hover:bg-gray-50">
+
+                <Button as={Link} to={`/invoices/${id}/edit`} outline>
                   Edit
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setPendingAction('delete')}
-                  className="px-4 py-2 rounded border border-red-300 text-red-600 hover:bg-red-50"
+                </Button>
+
+                <Button
+                    type="button"
+                    color="red"
+                    outline
+                    onClick={() => setPendingAction('delete')}
                 >
-                  Delete
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPendingAction('issue')}
-                  className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
+                    Delete
+                </Button>
+
+                <Button
+                    type="button"
+                    onClick={() => setPendingAction('issue')}
                 >
-                  Issue
-                </button>
+                    Issue
+                </Button>
+
               </>
             )}
             {invoice.status === 'issued' && (
-              <button
-                type="button"
-                onClick={() => setPendingAction('void')}
-                className="px-4 py-2 rounded border border-red-300 text-red-600 hover:bg-red-50"
+              <Button
+                  type="button"
+                  color="red"
+                  outline
+                  onClick={() => setPendingAction('void')}
               >
-                Void
-              </button>
+                  Void
+              </Button>
             )}
           </div>
         )}
@@ -223,26 +229,26 @@ const InvoiceDetail = () => {
       {message && <Alert type="success">{message}</Alert>}
       {actionError && <Alert>{actionError}</Alert>}
 
-      <div className="bg-white rounded shadow p-6">
+      <div className="bg-surface rounded-lg border border-border p-6">
         <div className="grid sm:grid-cols-3 gap-4 mb-6 text-sm">
           <div>
-            <p className="text-gray-500">Billed to</p>
+            <p className="text-muted">Billed to</p>
             <p className="font-medium">{invoice.customer?.name || '—'}</p>
-            <p className="text-gray-600">{invoice.customer?.email}</p>
+            <p className="text-muted">{invoice.customer?.email}</p>
           </div>
           <div>
-            <p className="text-gray-500">Issued</p>
+            <p className="text-muted">Issued</p>
             <p className="font-medium">{invoice.issueDate ? formatDate(invoice.issueDate) : 'Not issued yet'}</p>
           </div>
           <div>
-            <p className="text-gray-500">Due</p>
-            <p className={`font-medium ${invoice.isOverdue ? 'text-red-600' : ''}`}>{formatDate(invoice.dueDate)}</p>
+            <p className="text-muted">Due</p>
+            <p className={`font-medium ${invoice.isOverdue ? 'text-red-400' : ''}`}>{formatDate(invoice.dueDate)}</p>
           </div>
         </div>
 
         <div className="overflow-x-auto mb-4">
           <table className="w-full text-sm">
-            <thead className="text-gray-500 border-b">
+            <thead className="text-muted border-b border-divider">
               <tr>
                 <th className="text-left py-2">Description</th>
                 <th className="text-right py-2">Qty</th>
@@ -252,7 +258,7 @@ const InvoiceDetail = () => {
             </thead>
             <tbody>
               {invoice.items.map((item, index) => (
-                <tr key={index} className="border-b">
+                <tr key={index} className="border-b border-divider">
                   <td className="py-2">{item.description}</td>
                   <td className="py-2 text-right">{item.quantity}</td>
                   <td className="py-2 text-right">{formatCurrency(item.unitPrice)}</td>
@@ -267,7 +273,7 @@ const InvoiceDetail = () => {
 
         {invoice.notes && (
           <div className="mt-6 text-sm">
-            <p className="text-gray-500">Notes</p>
+            <p className="text-muted">Notes</p>
             <p className="whitespace-pre-line">{invoice.notes}</p>
           </div>
         )}
