@@ -64,7 +64,7 @@ const AppLayout = () => {
                     <AppSidebar />
                 </aside>
 
-                <main className='bg-white flex-1 min-w-0'>
+                <main className='bg-background flex-1 min-w-0'>
                     <Outlet />  
                 </main>
             </div>

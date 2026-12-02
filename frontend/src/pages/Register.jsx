@@ -4,6 +4,7 @@ import axiosInstance from '../axiosConfig';
 import Alert from '../components/Alert';
 import FormField from '../components/FormField';
 import { hasErrors, validateRegister } from '../utils/validation';
+import { Button } from 'flowbite-react';
 
 const Register = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
@@ -33,9 +34,9 @@ const Register = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-20">
-      <form onSubmit={handleSubmit} noValidate className="bg-white p-6 shadow-md rounded">
-        <h1 className="text-2xl font-bold mb-4 text-center">Register</h1>
+    <div className="max-w-md mx-auto pt-20 px-4 pb-8">
+      <form onSubmit={handleSubmit} noValidate className="bg-surface text-foreground p-6 border border-border rounded-lg">
+        <h1 className="	text-2xl font-semibold mb-6 text-center">Register</h1>
         {serverError && <Alert>{serverError}</Alert>}
         <FormField
           type="text"
@@ -43,6 +44,7 @@ const Register = () => {
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           error={errors.name}
+          aria-label="Name"
         />
         <FormField
           type="email"
@@ -50,6 +52,7 @@ const Register = () => {
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           error={errors.email}
+          aria-label="Email"
         />
         <FormField
           type="password"
@@ -57,6 +60,7 @@ const Register = () => {
           value={formData.password}
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
           error={errors.password}
+          aria-label="Password"
         />
         <FormField
           type="password"
@@ -64,16 +68,17 @@ const Register = () => {
           value={formData.confirmPassword}
           onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
           error={errors.confirmPassword}
+          aria-label="Confirm password"
         />
-        <button
+        <Button
           type="submit"
           disabled={submitting}
-          className="w-full bg-green-600 text-white p-2 rounded disabled:opacity-50"
+          className="w-full"
         >
           {submitting ? 'Registering...' : 'Register'}
-        </button>
+        </Button>
         <p className="text-center text-sm mt-4">
-          Already have an account? <Link to="/login" className="text-blue-600 hover:underline">Login</Link>
+          Already have an account? <Link to="/login" className="text-accent hover:underline">Login</Link>
         </p>
       </form>
     </div>

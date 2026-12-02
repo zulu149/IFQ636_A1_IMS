@@ -66,7 +66,7 @@ const Invoices = () => {
         <EmptyState
           title="No invoices match your filters"
           action={
-            <button type="button" onClick={() => setFilters(NO_FILTERS)} className="text-blue-600 hover:underline">
+            <button type="button" onClick={() => setFilters(NO_FILTERS)} className="text-accent hover:underline">
               Clear filters
             </button>
           }
@@ -80,9 +80,9 @@ const Invoices = () => {
           title="No invoices yet"
           message="Create your first invoice to bill a customer."
           action={
-            <Link to="/invoices/new" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            <Button as={Link} to="/invoices/new">
               New invoice
-            </Link>
+            </Button>
           }
         />
       ) : (
@@ -91,10 +91,10 @@ const Invoices = () => {
     }
 
     return (
-      <div className="bg-white rounded shadow overflow-x-auto text-gray-900">
+      <div className="bg-surface rounded-lg border border-border overflow-x-auto text-foreground">
 
-        <table className="w-full text-left">
-          <thead className="bg-gray-50 text-sm text-gray-600">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-elevated text-sm text-foreground">
             <tr>
               <th className="p-3">Invoice</th>
               {isAdmin && <th className="p-3">Customer</th>}
@@ -106,9 +106,9 @@ const Invoices = () => {
 
           <tbody>
             {invoices.map((invoice) => (
-              <tr key={invoice._id} className="border-t hover:bg-gray-50">
+              <tr key={invoice._id} className="border-t border-border hover:bg-elevated transition-colors">
                 <td className="p-3 font-medium">
-                  <Link to={`/invoices/${invoice._id}`} className="text-blue-600 hover:underline">
+                  <Link to={`/invoices/${invoice._id}`} className="text-accent hover:underline">
                     {invoice.invoiceNumber}
                   </Link>
                 </td>
@@ -127,13 +127,13 @@ const Invoices = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6">
+    <div className="max-w-5xl mx-auto p-6 text-foreground">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <h1 className="text-2xl font-bold">{isAdmin ? 'Invoices' : 'My invoices'}</h1>
+        <h1 className="text-2xl font-semibold">{isAdmin ? 'Invoices' : 'My invoices'}</h1>
         {isAdmin && (
-          <Link to="/invoices/new" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          <Button as={Link} to="/invoices/new">
             New invoice
-          </Link>
+          </Button>
         )}
       </div>
 
@@ -146,13 +146,13 @@ const Invoices = () => {
           placeholder="Search by invoice number"
           value={filters.search}
           onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-          className="bg-white flex-1 p-2 border rounded text-gray-900"
+          className="flex-1 p-2 border border-muted rounded-lg bg-elevated text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <select
           aria-label="Filter by status"
           value={filters.status}
           onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-          className="p-2 border rounded bg-white text-gray-900"
+          className="p-2 border border-muted rounded-lg bg-elevated text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         >
           <option value="">All statuses</option>
           {statusOptions.map(([value, label]) => (

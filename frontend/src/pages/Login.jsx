@@ -38,9 +38,9 @@ const Login = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-20">
-      <form onSubmit={handleSubmit} noValidate className="bg-white p-6 shadow-md rounded">
-        <h1 className="text-2xl font-bold mb-4 text-center">Login</h1>
+    <div className="max-w-md mx-auto pt-20 px-4 pb-8">
+      <form onSubmit={handleSubmit} noValidate className="bg-surface text-foreground p-6 border border-border rounded-lg">
+        <h1 className="text-2xl font-semibold mb-6 text-center">Login</h1>
         {location.state?.registered && !serverError && (
           <Alert type="success">Registration successful. Please log in.</Alert>
         )}
@@ -66,8 +66,8 @@ const Login = () => {
         >
           {submitting ? 'Logging in...' : 'Login'}
         </Button>
-        <p className="text-center text-sm mt-4">
-          No account? <Link to="/register" className="text-blue-600 hover:underline">Register</Link>
+        <p className="text-center text-sm mt-4 text-muted">
+          No account? <Link to="/register" className="text-accent hover:underline">Register</Link>
         </p>
       </form>
     </div>

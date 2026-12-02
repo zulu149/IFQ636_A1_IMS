@@ -8,6 +8,7 @@ import LineItemsEditor, { emptyLineItem } from '../components/LineItemsEditor';
 import Spinner from '../components/Spinner';
 import { toDateInputValue, todayInputValue } from '../utils/format';
 import { hasErrors, validateInvoice } from '../utils/validation';
+import { Button } from 'flowbite-react';
 
 const EMPTY_FORM = { customer: '', dueDate: '', taxRate: '10', notes: '', items: [emptyLineItem()] };
 
@@ -119,9 +120,9 @@ const InvoiceForm = () => {
 
   if (loadError) {
     return (
-      <div className="max-w-3xl mx-auto p-6">
+      <div className="max-w-3xl mx-auto p-6 text-foreground">
         <Alert>{loadError}</Alert>
-        <Link to="/invoices" className="text-blue-600 hover:underline">Back to invoices</Link>
+        <Link to="/invoices" className="text-accent hover:underline">Back to invoices</Link>
       </div>
     );
   }
@@ -131,12 +132,12 @@ const InvoiceForm = () => {
   const submitLabel = isEdit ? 'Save changes' : 'Save as draft';
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <Link to={isEdit ? `/invoices/${id}` : '/invoices'} className="text-blue-600 hover:underline text-sm">
+    <div className="max-w-3xl mx-auto p-6 text-foreground">
+      <Link to={isEdit ? `/invoices/${id}` : '/invoices'} className="text-accent hover:underline text-sm">
         ← Back
       </Link>
-      <form onSubmit={handleSubmit} noValidate className="bg-white p-6 shadow-md rounded mt-2">
-        <h1 className="text-2xl font-bold mb-4">{isEdit ? 'Edit draft invoice' : 'New invoice'}</h1>
+      <form onSubmit={handleSubmit} noValidate className="bg-surface p-6 border border-border rounded-lg mt-2">
+        <h1 className="text-2xl font-semibold mb-6">{isEdit ? 'Edit draft invoice' : 'New invoice'}</h1>
         {serverError && <Alert>{serverError}</Alert>}
         {customers.length === 0 && (
           <Alert>No customers yet. A customer needs to register before you can invoice them.</Alert>
@@ -196,13 +197,14 @@ const InvoiceForm = () => {
           <InvoiceTotals {...totals} taxRate={Number(formData.taxRate) || 0} />
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full bg-blue-600 text-white p-2 rounded disabled:opacity-50"
+        <Button
+            type="submit"
+            disabled={submitting}
+            className="w-full"
         >
-          {submitting ? 'Saving...' : submitLabel}
-        </button>
+            {submitting ? 'Saving...' : submitLabel}
+        </Button>
+        
       </form>
     </div>
   );

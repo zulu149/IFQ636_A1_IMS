@@ -1,6 +1,6 @@
 const STYLES = {
-  error: 'bg-red-100 border-red-300 text-red-700',
-  success: 'bg-green-100 border-green-300 text-green-700',
+    error: 'bg-elevated border-red-500 text-red-400',
+    success: 'bg-elevated border-green-500 text-green-400',
 };
 
 const Alert = ({ type = 'error', children }) => (

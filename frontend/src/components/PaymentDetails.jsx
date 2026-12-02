@@ -3,8 +3,8 @@ import { PAYMENT_METHOD_LABELS } from '../utils/invoiceStatus';
 
 const Detail = ({ label, children }) => (
   <div>
-    <dt className="text-gray-500">{label}</dt>
-    <dd className="font-medium break-words">{children}</dd>
+    <dt className="text-muted">{label}</dt>
+    <dd className="font-medium break-words text-foreground">{children}</dd>
   </div>
 );
 

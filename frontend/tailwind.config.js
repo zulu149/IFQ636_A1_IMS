@@ -17,6 +17,7 @@ module.exports = {
         accent: "#60A5FA",
         foreground: "#F5F5F5",
         muted: "#A3A3A3",
+        divider: "#484848",
       },
     },
   },
