@@ -33,11 +33,6 @@ const AppSidebar = () => {
                         to="/invoices"
                         
                         active={isInvoicesActive}
-                        
-                        className={`text-gray-900  
-                            ${isInvoicesActive ?
-                            'bg-gray-600':
-                            'bg-transparent'}`}
                     >
                         Invoices
                     </SidebarItem>
@@ -47,11 +42,6 @@ const AppSidebar = () => {
                         to="/invoices/new"
 
                         active={isCreateInvoiceActive}
-                        
-                        className={`text-gray-900 
-                            ${isCreateInvoiceActive ?
-                            'bg-gray-600':
-                            'bg-transparent'}`}
                     >
                         Create Invoice
                     </SidebarItem>}
@@ -61,11 +51,6 @@ const AppSidebar = () => {
                         to="/profile"
 
                         active={isProfileActive}
-                        
-                        className={`text-gray-900 
-                            ${isProfileActive ?
-                            'bg-gray-600':
-                            'bg-transparent'}`}
                     >
                         Profile
                     </SidebarItem>

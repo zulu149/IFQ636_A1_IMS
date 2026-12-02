@@ -8,6 +8,7 @@ import Spinner from '../components/Spinner';
 import StatusBadge from '../components/StatusBadge';
 import { formatCurrency, formatDate } from '../utils/format';
 import { STATUS_LABELS } from '../utils/invoiceStatus';
+import { Button } from 'flowbite-react'
 
 const SEARCH_DELAY_MS = 300;
 const NO_FILTERS = { status: '', search: '' };
@@ -90,7 +91,8 @@ const Invoices = () => {
     }
 
     return (
-      <div className="bg-white rounded shadow overflow-x-auto">
+      <div className="bg-white rounded shadow overflow-x-auto text-gray-900">
+
         <table className="w-full text-left">
           <thead className="bg-gray-50 text-sm text-gray-600">
             <tr>
@@ -101,6 +103,7 @@ const Invoices = () => {
               <th className="p-3">Status</th>
             </tr>
           </thead>
+
           <tbody>
             {invoices.map((invoice) => (
               <tr key={invoice._id} className="border-t hover:bg-gray-50">
@@ -143,13 +146,13 @@ const Invoices = () => {
           placeholder="Search by invoice number"
           value={filters.search}
           onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-          className="flex-1 p-2 border rounded"
+          className="bg-white flex-1 p-2 border rounded text-gray-900"
         />
         <select
           aria-label="Filter by status"
           value={filters.status}
           onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-          className="p-2 border rounded bg-white"
+          className="p-2 border rounded bg-white text-gray-900"
         >
           <option value="">All statuses</option>
           {statusOptions.map(([value, label]) => (

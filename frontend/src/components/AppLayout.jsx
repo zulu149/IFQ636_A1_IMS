@@ -39,20 +39,11 @@ const AppLayout = () => {
     }, []);
 
     return (
-        <div className='flex flex-col min-h-screen'>
+        <div className='flex flex-col min-h-screen bg-background'>
             
             <header>
-                <Navbar />
+                <Navbar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
             </header>
-
-            <Button 
-                className='block md:hidden'
-                onClick={toggleSidebar}
-                aria-expanded={isSidebarOpen}
-                aria-controls='mobile-navigation'
-            >
-                Menu
-            </Button>
 
             <div className='flex flex-row flex-1'>
                 <Drawer
@@ -69,11 +60,11 @@ const AppLayout = () => {
 
                 </Drawer>
 
-                <aside className='hidden md:block w-64 shrink-0 bg-gray-100'>
+                <aside className='hidden md:block w-64 shrink-0 bg-surface'>
                     <AppSidebar />
                 </aside>
 
-                <main className='flex-1 min-w-0'>
+                <main className='bg-white flex-1 min-w-0'>
                     <Outlet />  
                 </main>
             </div>

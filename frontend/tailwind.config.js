@@ -6,7 +6,19 @@ module.exports = {
     ".flowbite-react\\class-list.json"
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        background: "#252525",
+        surface: "#2e2e2e",
+        elevated: "#262626",
+        border: "#333333",
+        primary: "#2563EB",
+        primaryHover: "#004ae9",
+        accent: "#60A5FA",
+        foreground: "#F5F5F5",
+        muted: "#A3A3A3",
+      },
+    },
   },
   plugins: [flowbiteReact],
 };
