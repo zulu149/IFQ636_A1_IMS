@@ -2,7 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import AppSidebar from './AppSidebar';
 import { useState, useEffect } from 'react';
-import { Drawer, DrawerHeader, DrawerItems, Button } from 'flowbite-react';
+import { Drawer, DrawerHeader, DrawerItems } from 'flowbite-react';
 
 const AppLayout = () => {
 
