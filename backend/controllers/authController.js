@@ -45,7 +45,7 @@ const getProfile = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
-        university: user.university,
+        organization: user.organization,
         address: user.address,
       });
     } catch (error) {
@@ -58,17 +58,29 @@ const updateUserProfile = async (req, res) => {
         const user = await User.findById(req.user.id);
         if (!user) return res.status(404).json({ message: 'User not found' });
 
-        const { name, email, university, address } = req.body;
+        const { name, email, organization, address, password } = req.body;
         user.name = name || user.name;
         user.email = email || user.email;
-        user.university = university || user.university;
+        if (organization !== undefined) user.organization = organization || user.organization;
         user.address = address || user.address;
+        if (password) user.password = password;
 
         const updatedUser = await user.save();
-        res.json({ id: updatedUser.id, name: updatedUser.name, email: updatedUser.email, role: updatedUser.role, university: updatedUser.university, address: updatedUser.address, token: generateToken(updatedUser.id) });
+        res.json({ id: updatedUser.id, name: updatedUser.name, email: updatedUser.email, role: updatedUser.role, organization: updatedUser.organization, address: updatedUser.address, token: generateToken(updatedUser.id) });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 };
 
-module.exports = { registerUser, loginUser, updateUserProfile, getProfile };
+const deleteProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
+        if (!user) return res.status(404).json({ message: 'User not found'});
+        await user.deleteOne();
+        res.json({ message: 'Account deleted' });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+module.exports = { registerUser, loginUser, updateUserProfile, getProfile, deleteProfile };
