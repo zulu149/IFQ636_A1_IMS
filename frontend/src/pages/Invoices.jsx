@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import axiosInstance from '../axiosConfig';
 import { useAuth } from '../context/AuthContext';
 import Alert from '../components/Alert';
+import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
 import Spinner from '../components/Spinner';
 import StatusBadge from '../components/StatusBadge';
@@ -22,6 +23,10 @@ const Invoices = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [message, setMessage] = useState(location.state?.message || '');
+  const [actionError, setActionError] = useState('');
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -43,6 +48,22 @@ const Invoices = () => {
       clearTimeout(timer);
     };
   }, [filters, reloadKey]);
+
+  const deleteInvoice = async () => {
+    setBusy(true);
+    setActionError('');
+    setMessage('');
+    try {
+      await axiosInstance.delete(`/api/invoices/${pendingDelete._id}`);
+      setInvoices((current) => current.filter((item) => item._id !== pendingDelete._id));
+      setMessage(`${pendingDelete.invoiceNumber} deleted.`);
+    } catch (err) {
+      setActionError(err.response?.data?.message || 'Failed to delete the invoice.');
+    } finally {
+      setBusy(false);
+      setPendingDelete(null);
+    }
+  };
 
   const statusOptions = Object.entries(STATUS_LABELS).filter(([value]) => isAdmin || value !== 'draft');
   const isFiltered = Boolean(filters.status || filters.search);
@@ -101,6 +122,7 @@ const Invoices = () => {
               <th className="p-3">Due</th>
               <th className="p-3 text-right">Total</th>
               <th className="p-3">Status</th>
+              {isAdmin && <th className="p-3 text-right">Actions</th>}
             </tr>
           </thead>
 
@@ -118,6 +140,20 @@ const Invoices = () => {
                 <td className="p-3">
                   <StatusBadge status={invoice.status} overdue={invoice.isOverdue} />
                 </td>
+                {isAdmin && (
+                  <td className="p-3">
+                    {invoice.status === 'draft' && (
+                      <div className="flex justify-end gap-2">
+                        <Button as={Link} to={`/invoices/${invoice._id}/edit`} size="xs" outline>
+                          Edit
+                        </Button>
+                        <Button type="button" size="xs" color="red" outline onClick={() => setPendingDelete(invoice)}>
+                          Delete
+                        </Button>
+                      </div>
+                    )}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -137,7 +173,8 @@ const Invoices = () => {
         )}
       </div>
 
-      {location.state?.message && <Alert type="success">{location.state.message}</Alert>}
+      {message && <Alert type="success">{message}</Alert>}
+      {actionError && <Alert>{actionError}</Alert>}
 
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <input
@@ -162,6 +199,17 @@ const Invoices = () => {
       </div>
 
       {renderContent()}
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete this draft?"
+        message={`${pendingDelete?.invoiceNumber} will be permanently deleted.`}
+        confirmLabel="Delete draft"
+        danger
+        busy={busy}
+        onConfirm={deleteInvoice}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 };

@@ -19,6 +19,11 @@ const checkEmail = (email, errors) => {
     else if (!EMAIL_REGEX.test(email)) errors.email = 'Enter a valid email address';
 };
 
+const checkPassword = (password, errors) => {
+    if (typeof password !== 'string' || password === '') errors.password = 'Password is required';
+    else if (password.length < MIN_PASSWORD_LENGTH) errors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+};
+
 const validateRegister = (req, res, next) => {
     normaliseEmail(req.body);
     const { name, email, password } = req.body;
@@ -26,8 +31,7 @@ const validateRegister = (req, res, next) => {
 
     checkName(name, errors);
     checkEmail(email, errors);
-    if (typeof password !== 'string' || password === '') errors.password = 'Password is required';
-    else if (password.length < MIN_PASSWORD_LENGTH) errors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+    checkPassword(password, errors);
 
     respond(res, next, errors);
 };
@@ -56,4 +60,12 @@ const validateProfile = (req, res, next) => {
     respond(res, next, errors);
 };
 
-module.exports = { validateRegister, validateLogin, validateProfile };
+module.exports = {
+    validateRegister,
+    validateLogin,
+    validateProfile,
+    normaliseEmail,
+    checkName,
+    checkEmail,
+    checkPassword,
+};
