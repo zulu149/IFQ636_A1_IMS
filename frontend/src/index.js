@@ -7,11 +7,13 @@ import { StoreInit } from 'flowbite-react/store/init';
 import { ThemeProvider } from 'flowbite-react';
 import appTheme from './theme/appThemes';
 
+document.documentElement.classList.toggle('dark', localStorage.getItem('flowbite-theme-mode') !== 'light');
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
   <React.StrictMode>
-    <StoreInit dark={true} prefix="" version={3} />
+    <StoreInit dark={true} mode="dark" prefix="" version={3} />
     <ThemeProvider theme={appTheme}>
       <AuthProvider>
         <App />

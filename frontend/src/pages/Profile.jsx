@@ -204,7 +204,7 @@ const DeleteAccountModal = ({ onCancel, onConfirm, deleting }) => {
               type="button"
               onClick={onConfirm}
               disabled={!canDelete}
-              className="px-4 py-2 rounded-lg text-white text-sm font-medium b g-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg text-white text-sm font-medium bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {deleting ? 'Deleting...' : 'Delete account'}
               </button>

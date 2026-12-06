@@ -37,9 +37,9 @@ const PaymentForm = ({ invoice, onSubmitted }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="bg-white rounded shadow p-6">
+    <form onSubmit={handleSubmit} noValidate className="bg-surface rounded-lg border border-border p-6">
       <h2 className="text-lg font-bold mb-1">Pay this invoice</h2>
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-muted mb-4">
         Pay {formatCurrency(invoice.total)} using your preferred method, then record the payment details below so it
         can be confirmed.
       </p>

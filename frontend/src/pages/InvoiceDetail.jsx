@@ -242,7 +242,7 @@ const InvoiceDetail = () => {
           </div>
           <div>
             <p className="text-muted">Due</p>
-            <p className={`font-medium ${invoice.isOverdue ? 'text-red-400' : ''}`}>{formatDate(invoice.dueDate)}</p>
+            <p className={`font-medium ${invoice.isOverdue ? 'text-red-600 dark:text-red-400' : ''}`}>{formatDate(invoice.dueDate)}</p>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Button } from 'flowbite-react';
+import { Button, DarkThemeToggle } from 'flowbite-react';
 import { HiMenu } from 'react-icons/hi';
 
 const Navbar = ({ toggleSidebar, isSidebarOpen }) => {
@@ -60,12 +60,14 @@ const Navbar = ({ toggleSidebar, isSidebarOpen }) => {
 
             <Link
               to="/register"
-              className="text-foreground bg-primary px-4 py-2 rounded hover:bg-primaryHover"
+              className="text-white bg-primary px-4 py-2 rounded hover:bg-primaryHover"
             >
               Register
             </Link>
           </>
         )}
+
+        <DarkThemeToggle />
       </div>
     </nav>
   );

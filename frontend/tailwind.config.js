@@ -1,23 +1,26 @@
 const flowbiteReact = require("flowbite-react/plugin/tailwindcss");
 
+const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 module.exports = {
+  darkMode: 'class',
   content: [
-    './src/**/*.{js,jsx,ts,tsx}', 
+    './src/**/*.{js,jsx,ts,tsx}',
     ".flowbite-react\\class-list.json"
   ],
   theme: {
     extend: {
       colors: {
-        background: "#252525",
-        surface: "#2e2e2e",
-        elevated: "#262626",
-        border: "#333333",
-        primary: "#2563EB",
-        primaryHover: "#004ae9",
-        accent: "#60A5FA",
-        foreground: "#F5F5F5",
-        muted: "#A3A3A3",
-        divider: "#484848",
+        background: token('background'),
+        surface: token('surface'),
+        elevated: token('elevated'),
+        border: token('border'),
+        primary: token('primary'),
+        primaryHover: token('primary-hover'),
+        accent: token('accent'),
+        foreground: token('foreground'),
+        muted: token('muted'),
+        divider: token('divider'),
       },
     },
   },
