@@ -39,7 +39,7 @@ const PaymentReview = ({ invoice, onReviewed }) => {
   };
 
   return (
-    <section className="bg-white rounded shadow p-6 border-l-4 border-yellow-400">
+    <section className="bg-surface rounded-lg p-6 border border-border border-l-4 border-l-yellow-400">
       <h2 className="text-lg font-bold mb-4">Payment awaiting review</h2>
       {serverError && <Alert>{serverError}</Alert>}
       <PaymentDetails payment={invoice.payment} />
@@ -61,7 +61,7 @@ const PaymentReview = ({ invoice, onReviewed }) => {
               type="button"
               onClick={() => setRejecting(false)}
               disabled={busy}
-              className="px-4 py-2 rounded border hover:bg-gray-50"
+              className="px-4 py-2 rounded border border-muted hover:bg-elevated"
             >
               Cancel
             </button>
@@ -86,7 +86,7 @@ const PaymentReview = ({ invoice, onReviewed }) => {
           <button
             type="button"
             onClick={() => setRejecting(true)}
-            className="px-4 py-2 rounded border border-red-300 text-red-600 hover:bg-red-50"
+            className="px-4 py-2 rounded border border-red-500 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-elevated"
           >
             Reject
           </button>

@@ -5,7 +5,7 @@ export const emptyLineItem = () => ({ description: '', quantity: '1', unitPrice:
 
 const lineAmount = (item) => (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0);
 
-const FieldError = ({ message }) => (message ? <p className="text-red-400 text-xs mt-1">{message}</p> : null);
+const FieldError = ({ message }) => (message ? <p className="text-red-600 dark:text-red-400 text-xs mt-1">{message}</p> : null);
 
 const LineItemsEditor = ({ items, errors, onChange }) => {
   const updateItem = (index, field, value) =>
@@ -75,7 +75,7 @@ const LineItemsEditor = ({ items, errors, onChange }) => {
               onClick={() => removeItem(index)}
               disabled={items.length === 1}
               aria-label={`Remove line ${index + 1}`}
-              className="text-red-400 hover:text-red-300 font-bold px-1 disabled:opacity-30"
+              className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 font-bold px-1 disabled:opacity-30"
             >
               ×
             </button>
@@ -83,7 +83,7 @@ const LineItemsEditor = ({ items, errors, onChange }) => {
         </div>
       ))}
 
-      {errors.items && <p className="text-red-400 text-sm mb-2">{errors.items}</p>}
+      {errors.items && <p className="text-red-600 dark:text-red-400 text-sm mb-2">{errors.items}</p>}
       <button
         type="button"
         onClick={addItem}
