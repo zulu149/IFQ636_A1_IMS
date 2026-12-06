@@ -13,6 +13,8 @@ import Profile from './pages/Profile';
 import Invoices from './pages/Invoices';
 import InvoiceDetail from './pages/InvoiceDetail';
 import InvoiceForm from './pages/InvoiceForm';
+import Users from './pages/Users';
+import UserForm from './pages/UserForm';
 
 function App() {
   const { user } = useAuth();
@@ -32,6 +34,9 @@ function App() {
               <Route element={<ProtectedRoute roles={['admin']} />}>
                 <Route path="/invoices/new" element={<InvoiceForm />} />
                 <Route path="/invoices/:id/edit" element={<InvoiceForm />} />
+                <Route path="/users" element={<Users />} />
+                <Route path="/users/new" element={<UserForm />} />
+                <Route path="/users/:id/edit" element={<UserForm />} />
               </Route>
           </Route>
         </Route>

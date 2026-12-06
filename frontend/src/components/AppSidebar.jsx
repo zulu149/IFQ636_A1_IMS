@@ -23,6 +23,8 @@ const AppSidebar = () => {
 
     const isProfileActive = location.pathname === "/profile"
 
+    const isUsersActive = location.pathname.startsWith("/users")
+
     return(
         <Sidebar>
             <SidebarItems>
@@ -44,6 +46,15 @@ const AppSidebar = () => {
                         active={isCreateInvoiceActive}
                     >
                         Create Invoice
+                    </SidebarItem>}
+
+                    {user && user.role === 'admin' && <SidebarItem
+                        as={Link}
+                        to="/users"
+
+                        active={isUsersActive}
+                    >
+                        Users
                     </SidebarItem>}
 
                     <SidebarItem

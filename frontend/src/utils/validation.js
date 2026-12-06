@@ -19,15 +19,26 @@ export const validateLogin = ({ email, password }) => {
   return errors;
 };
 
-export const validateRegister = ({ name, email, password, confirmPassword }) => {
-  const errors = {};
+const checkAccount = ({ name, email, password }, errors, passwordRequired) => {
   if (!name.trim()) errors.name = 'Name is required';
   else if (name.trim().length > MAX_NAME_LENGTH) errors.name = `Name must be ${MAX_NAME_LENGTH} characters or fewer`;
   if (!email.trim()) errors.email = 'Email is required';
   else if (!EMAIL_REGEX.test(email.trim())) errors.email = 'Enter a valid email address';
-  if (!password) errors.password = 'Password is required';
-  else if (password.length < MIN_PASSWORD_LENGTH) errors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+  if (passwordRequired && !password) errors.password = 'Password is required';
+  else if (password && password.length < MIN_PASSWORD_LENGTH) errors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+};
+
+export const validateRegister = ({ name, email, password, confirmPassword }) => {
+  const errors = {};
+  checkAccount({ name, email, password }, errors, true);
   if (confirmPassword !== password) errors.confirmPassword = 'Passwords do not match';
+  return errors;
+};
+
+export const validateUser = ({ name, email, password, role }, isNew) => {
+  const errors = {};
+  checkAccount({ name, email, password }, errors, isNew);
+  if (!['admin', 'customer'].includes(role)) errors.role = 'Select a valid role';
   return errors;
 };
 
