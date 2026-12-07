@@ -4,8 +4,11 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const invoiceEvents = require('./services/invoiceEvents');
+const ActivityLogger = require('./services/ActivityLogger');
 
 dotenv.config();
+invoiceEvents.subscribe(new ActivityLogger());
 
 
 const app = express();
