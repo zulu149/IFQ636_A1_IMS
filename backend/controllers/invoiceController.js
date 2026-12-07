@@ -1,6 +1,7 @@
 
 const Invoice = require('../models/Invoice');
 const User = require('../models/User');
+const invoiceEvents = require('../services/invoiceEvents');
 
 const EDITABLE_FIELDS = ['customer', 'items', 'taxRate', 'dueDate', 'notes'];
 const STATUS_TRANSITIONS = { draft: ['issued'], issued: ['void'] };
@@ -77,6 +78,7 @@ const createInvoice = async (req, res) => {
 
         const invoice = await Invoice.create({ ...pickEditableFields(req.body), createdBy: req.user._id });
         await invoice.populate('customer', CUSTOMER_FIELDS);
+        await invoiceEvents.notify({ action: 'created', user: req.user, invoice });
         res.status(201).json(invoice);
     } catch (error) {
         sendError(res, error);
