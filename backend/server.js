@@ -4,8 +4,11 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const invoiceEvents = require('./services/invoiceEvents');
+const ActivityLogger = require('./services/ActivityLogger');
 
 dotenv.config();
+invoiceEvents.subscribe(new ActivityLogger());
 
 
 const app = express();
@@ -15,6 +18,7 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/invoices', require('./routes/invoiceRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/activity', require('./routes/activityRoutes'));
 app.use(notFound);
 app.use(errorHandler);
 
