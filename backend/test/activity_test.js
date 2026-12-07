@@ -1,9 +1,12 @@
 const chai = require('chai');
 const sinon = require('sinon');
 const ActivityLog = require('../models/ActivityLog');
+const Invoice = require('../models/Invoice');
+const User = require('../models/User');
 const ActivityLogger = require('../services/ActivityLogger');
 const invoiceEvents = require('../services/invoiceEvents');
 const { getActivity } = require('../controllers/activityController');
+const { createInvoice } = require('../controllers/invoiceController');
 const { expect } = chai;
 
 const event = {
@@ -71,5 +74,26 @@ describe('invoiceEvents', () => {
         await invoiceEvents.notify(event);
 
         expect(observer.update.calledOnceWith(event)).to.be.true;
+    });
+});
+
+describe('createInvoice', () => {
+    afterEach(() => sinon.restore());
+
+    it('should still return 201 if the activity log write fails', async () => {
+        const invoice = { _id: 'invoice1', invoiceNumber: 'INV-0001', populate: sinon.stub().resolves() };
+        sinon.stub(User, 'findOne').resolves({ _id: 'customer1' });
+        sinon.stub(Invoice, 'create').resolves(invoice);
+        const createStub = sinon.stub(ActivityLog, 'create').rejects(new Error('DB Error'));
+        sinon.stub(console, 'error');
+        invoiceEvents.subscribe(new ActivityLogger());
+        const req = { user: { _id: 'user1', name: 'Bill Owen' }, body: { customer: 'customer1' } };
+        const res = { status: sinon.stub().returnsThis(), json: sinon.spy() };
+
+        await createInvoice(req, res);
+
+        expect(createStub.calledOnce).to.be.true;
+        expect(res.status.calledWith(201)).to.be.true;
+        expect(res.json.calledWith(invoice)).to.be.true;
     });
 });
