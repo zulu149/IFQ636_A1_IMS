@@ -81,7 +81,7 @@ const ActivityLog = () => {
                             <td className='p-3'>
                                 <ActivityBadge action={record.action} />
                             </td>
-                            <td className='p-3'>
+                            <td className='p-3 font-medium'>
                                 {record.invoiceNumber}
                             </td>
                         </tr>
@@ -100,7 +100,7 @@ const ActivityLog = () => {
                 Activity Log
             </h1>
             <p className='text-muted text-sm mt-1'>
-                Track invoice and payment activity accross the system.
+                Track invoice and payment activity across the system.
             </p>
         </div>
 

@@ -23,9 +23,10 @@ const AppSidebar = () => {
 
     const isProfileActive = location.pathname === "/profile"
 
-    const isActLogActive = location.pathname === "/activity-log"
+    const isActivityActive = location.pathname === "/activity-log";
 
     const isUsersActive = location.pathname.startsWith("/users")
+
 
     return(
         <Sidebar>
@@ -68,14 +69,16 @@ const AppSidebar = () => {
                         Profile
                     </SidebarItem>
 
-                    <SidebarItem
-                        as={Link}
-                        to="/activity-log"
 
-                        active={isActLogActive}
-                    >
-                        Activity Log
-                    </SidebarItem>
+                    {user && user.role === 'admin' && (
+                        <SidebarItem
+                            as={Link}
+                            to="/activity-log"
+                            active={isActivityActive}
+                        >
+                            Activity Log
+                        </SidebarItem>
+                    )}
 
                 </SidebarItemGroup>
             </SidebarItems>
