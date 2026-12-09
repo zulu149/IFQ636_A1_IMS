@@ -38,7 +38,7 @@ function App() {
                 <Route path="/users" element={<Users />} />
                 <Route path="/users/new" element={<UserForm />} />
                 <Route path="/users/:id/edit" element={<UserForm />} />
-                <Route path="/activity" element={<ActivityLog />} />
+                <Route path="/activity-log" element={<ActivityLog />} />
               </Route>
           </Route>
         </Route>

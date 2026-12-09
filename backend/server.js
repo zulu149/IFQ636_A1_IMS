@@ -18,7 +18,7 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/invoices', require('./routes/invoiceRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
-app.use('/api/activity', require('./routes/activityRoutes'));
+app.use('/api/activity-log', require('./routes/activityRoutes'));
 app.use(notFound);
 app.use(errorHandler);
 
