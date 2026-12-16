@@ -7,8 +7,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Deployments to the servers run one at a time; a newer push waits rather than
-# interrupting one in progress.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
@@ -63,17 +61,12 @@ jobs:
     name: Deploy to ${{ matrix.server }}
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    # Each EC2 server runs a self-hosted runner labelled with its name
-    # (see deploy/setup-ec2.sh).
     runs-on: [self-hosted, "${{ matrix.server }}"]
     strategy:
-      # Rolling deployment: one server at a time, so the load balancer always has
-      # a healthy target. If the first server fails, the second keeps the old release.
       max-parallel: 1
       matrix:
         server: [ims-web-1, ims-web-2]
     env:
-      # Kept apart from any Assignment 1 project on the same server.
       APP_DIR: /home/ubuntu/ims-a2
       WEB_DIR: /var/www/ims-a2
     steps:
@@ -94,8 +87,6 @@ jobs:
         run: |
           rsync -a --delete --exclude .env backend/ "$APP_DIR/backend/"
           cp ecosystem.config.js "$APP_DIR/"
-          # No --delete here: while the servers are updated one at a time, a page
-          # from the other server may still ask for the previous build's files.
           rsync -a frontend/build/ "$WEB_DIR/"
 
       - name: Write backend .env from repository secrets
@@ -119,7 +110,6 @@ jobs:
 
       - name: Start or reload the API with pm2
         env:
-          # Stops the runner from killing pm2's processes when this job ends.
           RUNNER_TRACKING_ID: ""
         run: |
           pm2 startOrReload "$APP_DIR/ecosystem.config.js" --update-env
