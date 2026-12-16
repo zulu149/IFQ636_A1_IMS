@@ -1,42 +1,139 @@
-name: CI
+name: CI/CD
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+# Deployments to the servers run one at a time; a newer push waits rather than
+# interrupting one in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  backend:
-    name: Backend load check
+  test:
+    name: Test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
-      - run: npm ci
-      - run: node -e "require('./server')"
+      - name: Check out code
+        uses: actions/checkout@v4
 
-  frontend:
-    name: Frontend build
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run backend unit tests
+        working-directory: backend
+        run: npm test
+
+      - name: Check the API loads
+        working-directory: backend
+        run: node -e "require('./server')"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
         env:
           CI: true
+        run: npm run build
+
+      - name: Upload frontend build
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-build
+          path: frontend/build
+          retention-days: 7
+
+  deploy:
+    name: Deploy to ${{ matrix.server }}
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Each EC2 server runs a self-hosted runner labelled with its name
+    # (see deploy/setup-ec2.sh).
+    runs-on: [self-hosted, "${{ matrix.server }}"]
+    strategy:
+      # Rolling deployment: one server at a time, so the load balancer always has
+      # a healthy target. If the first server fails, the second keeps the old release.
+      max-parallel: 1
+      matrix:
+        server: [ims-web-1, ims-web-2]
+    env:
+      # Kept apart from any Assignment 1 project on the same server.
+      APP_DIR: /home/ubuntu/ims-a2
+      WEB_DIR: /var/www/ims-a2
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Download frontend build
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-build
+          path: frontend/build
+
+      - name: Install backend production dependencies
+        working-directory: backend
+        run: npm ci --omit=dev
+
+      - name: Copy the release into place
+        run: |
+          rsync -a --delete --exclude .env backend/ "$APP_DIR/backend/"
+          cp ecosystem.config.js "$APP_DIR/"
+          # No --delete here: while the servers are updated one at a time, a page
+          # from the other server may still ask for the previous build's files.
+          rsync -a frontend/build/ "$WEB_DIR/"
+
+      - name: Write backend .env from repository secrets
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          if [ -z "$MONGO_URI" ] || [ -z "$JWT_SECRET" ]; then
+            echo "::error::Add the MONGO_URI and JWT_SECRET repository secrets"
+            exit 1
+          fi
+          umask 077
+          printf 'MONGO_URI=%s\nJWT_SECRET=%s\nPORT=5002\n' "$MONGO_URI" "$JWT_SECRET" > "$APP_DIR/backend/.env"
+
+      - name: Apply nginx config
+        run: |
+          sudo install -m 644 deploy/nginx/ims.conf /etc/nginx/sites-available/ims-a2
+          sudo ln -sf /etc/nginx/sites-available/ims-a2 /etc/nginx/sites-enabled/ims-a2
+          sudo nginx -t
+          sudo systemctl reload nginx
+
+      - name: Start or reload the API with pm2
+        env:
+          # Stops the runner from killing pm2's processes when this job ends.
+          RUNNER_TRACKING_ID: ""
+        run: |
+          pm2 startOrReload "$APP_DIR/ecosystem.config.js" --update-env
+          pm2 save
+          pm2 status
+
+      - name: Check the API answers through nginx
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://localhost/api/health; then
+              echo
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::/api/health did not return 200 within 60 seconds. Check 'pm2 logs ims-a2-api' and the MongoDB Atlas IP access list."
+          exit 1

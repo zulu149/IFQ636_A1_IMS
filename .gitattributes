@@ -1,0 +1,3 @@
+# Files that run on the Linux servers keep Unix line endings on every machine.
+*.sh   text eol=lf
+*.conf text eol=lf
