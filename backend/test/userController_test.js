@@ -5,6 +5,7 @@ const Invoice = require('../models/Invoice');
 const { getUsers, updateUser, deleteUser } = require('../controllers/userController');
 
 //=======================================================================================//
+//                              getUsers                                                 //
 //=======================================================================================//
 
 describe('getUsers()', () => {
@@ -87,6 +88,7 @@ describe('getUsers()', () => {
 });
 
 //=======================================================================================//
+//                              updateUser                                               //
 //=======================================================================================//
 
 describe('updateUser()', () => {
@@ -253,6 +255,7 @@ describe('updateUser()', () => {
 });
 
 //=======================================================================================//
+//                              deleteUser                                               //
 //=======================================================================================//
 
 describe('deleteUser()', () => {
@@ -293,9 +296,6 @@ describe('deleteUser()', () => {
 
     // Meso 1 — Successfully delete user
     it('should successfully delete user', async () => {
-
-        // Arrange
-        // Default Macro conditions apply
 
         // Act
         await deleteUser(req, res);
