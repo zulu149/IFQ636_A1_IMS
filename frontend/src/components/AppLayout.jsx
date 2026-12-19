@@ -9,31 +9,26 @@ const AppLayout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const location = useLocation();
 
-    // toggle button that uses a 'functional state update' to call previous state and toggle to !previous state on use
-    // e.g., default state above is (false), so switch from false => true on use
     const toggleSidebar = () => {
         setIsSidebarOpen(previousState => !previousState);
     }
 
-    // when location.pathname changes, the drawer will close if it is open
-    // e.g., open drawer by clicking 'Menu', select one of the options, once navigated to the relevant page, the drawer closes to allow users to interact with the page
     useEffect(() => {
         setIsSidebarOpen(false)
-    }, [location]);         // used 'location' without '.pathname' because .pathname only applied this effect when selecting a new page (i.e., same page selection does nothing)
+    }, [location]);
 
-    // this effect closes the drawer if its open and the screen is resized above the point where the 'Menu' option is available (i.e., window size 768px)
     useEffect(() => {
-        const mediaQuery = window.matchMedia("(min-width: 768px)");     // check window size
+        const mediaQuery = window.matchMedia("(min-width: 768px)");
         
         const handleViewportChange = (event) => {
-            if (event.matches)                      // if event.matches is true, close drawer via setIsSidebarOpen
+            if (event.matches)
                 setIsSidebarOpen(false);
         };
 
-        mediaQuery.addEventListener("change", handleViewportChange);        // setup listener for changes (i.e., is mediaQuery object condition satisfied)
+        mediaQuery.addEventListener("change", handleViewportChange);
 
         return () => {
-            mediaQuery.removeEventListener("change", handleViewportChange); // remove listener
+            mediaQuery.removeEventListener("change", handleViewportChange);
         }
 
     }, []);

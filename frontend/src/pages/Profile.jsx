@@ -22,7 +22,6 @@ const Profile = () => {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    // Fetch profile data from the backend
     const fetchProfile = async () => {
       setLoading(true);
       try {

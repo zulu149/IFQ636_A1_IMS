@@ -13,7 +13,6 @@ const AppSidebar = () => {
     const location = useLocation();
     const { user } = useAuth();
 
-    // reusable boolean statements for glowing active buttons
     const isInvoicesActive = (
         location.pathname === "/invoices" ||
         location.pathname.startsWith("/invoices/")) &&

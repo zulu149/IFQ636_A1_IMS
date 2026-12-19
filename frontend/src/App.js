@@ -1,12 +1,10 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-// Components
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
 import AppLayout from './components/AppLayout';
 
-// Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';

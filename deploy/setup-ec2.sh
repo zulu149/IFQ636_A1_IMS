@@ -1,23 +1,4 @@
 #!/usr/bin/env bash
-# One-time setup for an IMS (Assignment 2) web server: Ubuntu 22.04 or 24.04 on EC2.
-#
-# Installs nginx, Node.js and pm2 where missing, creates the app folders, and
-# registers the machine as a GitHub Actions self-hosted runner so the deploy job in
-# .github/workflows/ci.yml can deploy to it. The first deploy then installs the
-# nginx site, the API and the frontend.
-#
-# It can run on a reused Assignment 1 server. It does not touch the Assignment 1
-# project folder, its pm2 processes or its runner. It only takes nginx's default
-# site off port 80, keeping that config so it can be switched back on.
-#
-# Run it as the ubuntu user (not with sudo):
-#   bash setup-ec2.sh <runner-label> <registration-token>
-#   bash setup-ec2.sh ims-web-1 AAAA...   (first server)
-#   bash setup-ec2.sh ims-web-2 BBBB...   (second server)
-#
-# The token comes from GitHub: repository Settings > Actions > Runners >
-# New self-hosted runner > Linux (the value after --token). It lasts one hour
-# and each server needs a fresh one.
 set -euo pipefail
 
 usage="Usage: bash setup-ec2.sh <runner-label> <registration-token>"
@@ -49,7 +30,6 @@ fi
 
 echo "==> Installing pm2 and starting it at boot"
 if ! command -v pm2 >/dev/null 2>&1; then
-  # Node from nvm lives in the home folder; a system-wide Node needs sudo.
   if [ -w "$(npm prefix -g)" ]; then npm install -g pm2; else sudo npm install -g pm2; fi
 fi
 sudo env PATH="$PATH" pm2 startup systemd -u "$USER" --hp "$HOME"
@@ -62,7 +42,6 @@ mkdir -p "$HOME/ims-a2/backend"
 echo "==> Taking nginx's default site off port 80"
 default_site=/etc/nginx/sites-enabled/default
 if [ -L "$default_site" ]; then
-  # Only the link goes; the config stays in /etc/nginx/sites-available/default.
   sudo rm "$default_site"
 elif [ -e "$default_site" ]; then
   sudo mv "$default_site" /etc/nginx/sites-available/default.before-ims-a2
